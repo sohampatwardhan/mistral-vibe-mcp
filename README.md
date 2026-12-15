@@ -201,14 +201,18 @@ tool names can't inject shell commands.
 ## Agent Skills
 
 This repo ships [Agent Skills](https://github.com/vercel-labs/skills) so an agent can learn how
-to drive these MCP tools. Install them with the `skills` CLI:
+to drive these MCP tools. Install them with the `skills` CLI (Node.js 22.20 or later). It records the source, so `npx skills update` keeps the skills current:
 
 ```bash
-# all skills in this repo
-npx skills add sohampatwardhan/mistral-vibe-mcp
+# all skills in this repo, for every agent you have installed
+npx skills add sohampatwardhan/mistral-vibe-mcp -g
 
-# a specific skill
-npx skills add sohampatwardhan/mistral-vibe-mcp --skill vibe-run
+# a specific skill, or only some agents
+npx skills add sohampatwardhan/mistral-vibe-mcp -g --skill vibe-run
+npx skills add sohampatwardhan/mistral-vibe-mcp -g -a claude-code -a codex
+
+# later: pull the latest versions
+npx skills update -g
 ```
 
 Skills live under `skills/<name>/SKILL.md` (the standard `npx skills` discovery path):
